@@ -1,0 +1,18 @@
+{
+  "name": "blanket-run-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Blanket Run AWS SAM backend (nodejs24.x ESM + DynamoDB Local)",
+  "scripts": {
+    "init-db": "node scripts/init-local-db.mjs",
+    "init-db:reset": "node scripts/init-local-db.mjs --reset",
+    "test:race": "node scripts/test-race-condition.mjs",
+    "build": "sam build",
+    "start-api": "sam local start-api --docker-network blanket-run-net --port 3001 --warm-containers EAGER"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.750.0",
+    "@aws-sdk/lib-dynamodb": "^3.750.0"
+  }
+}
